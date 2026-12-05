@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lakshay Soni — Portfolio</title>
+  <meta name="description" content="Personal portfolio of Lakshay Soni, B.Tech Computer Science (Generative AI) student at Manav Rachna University. Building foundations in Java, C, and data structures.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Google Fonts: Fraunces (Headings), IBM Plex Sans (Body), IBM Plex Mono (Code & Details) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       1. HEADER & NAVIGATION
+       Displays name, primary program line, and navigation links.
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="#about" class="brand-avatar-link" aria-label="Lakshay Soni">
+          <img src="assets/profile.jpg" alt="Lakshay Soni" class="brand-avatar" width="40" height="40">
+        </a>
+        <div class="brand-text">
+          <a href="#about" class="brand-name">Lakshay Soni</a>
+          <span class="brand-status">B.Tech CSE (Gen AI) student at Manav Rachna University</span>
+        </div>
+      </div>
+
+      <!-- Mobile navigation button (visible on smaller screens) -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        Menu
+      </button>
+
+      <!-- Main navigation links -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         2. ABOUT SECTION (01 / ABOUT)
+         Bio in informal student voice, along with university ledger details.
+         ==================================================================== -->
+    <section id="about" class="portfolio-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">01 / About</span>
+          <h1 class="section-title">Undergraduate student studying computer science &amp; generative AI.</h1>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left Column: Student Bio -->
+          <div class="bio-content">
+            <!-- REPLACE WITH YOUR OWN WORDS -->
+            <p class="bio-lead">
+              I'm a CSE student at Manav Rachna University, specializing in Generative AI. Right now I'm getting solid at Java, C and data structures, and building small things for the web on the side.
+            </p>
+            <p>
+              I spend most of my study hours writing and debugging code, understanding memory concepts, and exploring how modern AI models relate to core computing fundamentals. When I'm not in lectures or labs, I like testing simple ideas in code and learning in public.
+            </p>
+            <p class="about-links">
+              <a href="https://github.com/dashboard" class="text-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span class="footer-dot" aria-hidden="true">&bull;</span>
+              <a href="https://www.linkedin.com/learning/?u=109705204" class="text-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </p>
+          </div>
+
+          <!-- Right Column: Personal & Academic Ledger -->
+          <aside class="details-ledger" aria-label="Academic Details">
+            <h2 class="ledger-heading">Academic Record</h2>
+            <ul class="ledger-list">
+              <li class="ledger-item">
+                <span class="ledger-label">University</span>
+                <span class="ledger-value">Manav Rachna University, Faridabad, India</span>
+              </li>
+              <li class="ledger-item">
+                <span class="ledger-label">Roll Number</span>
+                <span class="ledger-value">
+                  <span class="roll-badge mono">2K25CSUN01473</span>
+                </span>
+              </li>
+              <li class="ledger-item">
+                <span class="ledger-label">Program</span>
+                <span class="ledger-value">B.Tech Computer Science &amp; Engineering (Specialization in Generative AI)</span>
+              </li>
+              <li class="ledger-item">
+                <span class="ledger-label">Batch</span>
+                <span class="ledger-value mono">2025–2029</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. SKILLS SECTION (02 / SKILLS)
+         Categorized technical skills as plain lists/tags.
+         (NO percentage bars, star ratings, or progress meters).
+         ==================================================================== -->
+    <section id="skills" class="portfolio-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">02 / Skills</span>
+          <h2 class="section-title">Technical Foundations</h2>
+          <p class="section-intro">Tools, languages, and concepts I am actively working with and strengthening through coursework and lab projects.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Group 1: Languages -->
+          <div class="skill-group">
+            <h3 class="skill-group-title">Languages</h3>
+            <ul class="skill-tags">
+              <li class="skill-tag">Java</li>
+              <li class="skill-tag">C</li>
+            </ul>
+          </div>
+
+          <!-- Group 2: Core CS -->
+          <div class="skill-group">
+            <h3 class="skill-group-title">Core CS</h3>
+            <ul class="skill-tags">
+              <li class="skill-tag">Data Structures</li>
+              <li class="skill-tag">Object-Oriented Programming</li>
+            </ul>
+          </div>
+
+          <!-- Group 3: Web -->
+          <div class="skill-group">
+            <h3 class="skill-group-title">Web</h3>
+            <ul class="skill-tags">
+              <li class="skill-tag">HTML</li>
+              <li class="skill-tag">CSS</li>
+            </ul>
+          </div>
+
+          <!-- Group 4: Tools -->
+          <div class="skill-group">
+            <h3 class="skill-group-title">Tools</h3>
+            <ul class="skill-tags">
+              <li class="skill-tag">Git</li>
+              <li class="skill-tag">VS Code</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. PROJECTS SECTION (03 / PROJECTS)
+         3 placeholder cards clearly marked for replacement with GitHub links.
+         ==================================================================== -->
+    <section id="projects" class="portfolio-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">03 / Projects</span>
+          <h2 class="section-title">Selected Projects</h2>
+          <p class="section-intro">A curated record of practical implementations, course projects, and experiments.</p>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Featured Project Card: Liver Disease Prediction -->
+          <article class="project-card project-card--featured">
+            <div class="project-top">
+              <span class="featured-badge">Featured Project</span>
+              <span class="project-index">01</span>
+            </div>
+            <p class="project-meta-line">Course CSH217C &middot; Machine Learning &middot; 2025&ndash;26</p>
+            <h3 class="project-title">
+              <a href="projects/liver-disease.html" class="project-title-link">Liver Disease Prediction: ML Bake-Off</a>
+            </h3>
+            <p class="project-desc">
+              Five classifiers, five teammates, one dataset of 583 patients. I built and tuned the Logistic Regression model.
+            </p>
+            <ul class="project-tech" aria-label="Technologies used">
+              <li>Python</li>
+              <li>scikit-learn</li>
+              <li>Logistic Regression</li>
+              <li>SMOTE</li>
+              <li>Group project</li>
+            </ul>
+            <div class="project-links">
+              <a href="projects/liver-disease.html" class="project-action">
+                <span>Read project write-up</span> &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Project Card 2 -->
+          <!-- EDIT OR REPLACE THIS CARD WITH YOUR PROJECT -->
+          <article class="project-card">
+            <div class="project-top">
+              <span class="placeholder-badge">Placeholder Project #2</span>
+              <span class="project-index">02</span>
+            </div>
+            <h3 class="project-title">Library Management System in Java (OOP)</h3>
+            <p class="project-desc">
+              A structured console application modeling an institutional library catalog, book checkouts, and student accounts applying encapsulation, inheritance, and clean OOP principles.
+            </p>
+            <ul class="project-tech" aria-label="Technologies used">
+              <li>Java</li>
+              <li>Object-Oriented Programming</li>
+              <li>File I/O</li>
+              <li>Collections Framework</li>
+            </ul>
+            <div class="project-links">
+              <!-- PLACEHOLDER GITHUB LINK — REPLACE "#" AND "[GITHUB URL]" WITH YOUR ACTUAL REPO LINK -->
+              <a href="#" class="project-action" target="_blank" rel="noopener noreferrer">
+                <span>View on GitHub [GITHUB URL]</span> &rarr;
+              </a>
+              <span class="placeholder-pill">Replace with your repo</span>
+            </div>
+          </article>
+
+          <!-- Project Card 3 -->
+          <!-- EDIT OR REPLACE THIS CARD WITH YOUR PROJECT -->
+          <article class="project-card">
+            <div class="project-top">
+              <span class="placeholder-badge">Placeholder Project #3</span>
+              <span class="project-index">03</span>
+            </div>
+            <h3 class="project-title">This Portfolio, Built with HTML &amp; CSS</h3>
+            <p class="project-desc">
+              A personal portfolio site crafted with semantic HTML, modern responsive CSS variables, and an editorial notebook-like layout designed to be clean and human-made.
+            </p>
+            <ul class="project-tech" aria-label="Technologies used">
+              <li>HTML5</li>
+              <li>CSS3 (Variables &amp; Grid)</li>
+              <li>Vanilla JavaScript</li>
+              <li>Responsive Design</li>
+            </ul>
+            <div class="project-links">
+              <!-- PLACEHOLDER GITHUB LINK — REPLACE "#" AND "[GITHUB URL]" WITH YOUR ACTUAL REPO LINK -->
+              <a href="#" class="project-action" target="_blank" rel="noopener noreferrer">
+                <span>View on GitHub [GITHUB URL]</span> &rarr;
+              </a>
+              <span class="placeholder-pill">Replace with your repo</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. EDUCATION SECTION (04 / EDUCATION)
+         Academic program, university, and batch timeline.
+         ==================================================================== -->
+    <section id="education" class="portfolio-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">04 / Education</span>
+          <h2 class="section-title">Education</h2>
+          <p class="section-intro">Formal university degree and academic curriculum.</p>
+        </div>
+
+        <div class="education-card">
+          <div class="edu-timeline">2025 – 2029 (Currently Enrolled)</div>
+          <h3 class="edu-degree">B.Tech in Computer Science &amp; Engineering</h3>
+          <p class="edu-university">Specialization in Generative AI &bull; Manav Rachna University, Faridabad, India</p>
+
+          <div class="edu-details">
+            <p><strong>Affiliation:</strong> Department of Computer Science &amp; Technology</p>
+            <p><strong>Core Focus Areas:</strong> Programming Fundamentals (C, Java), Data Structures, Object-Oriented Design, Discrete Mathematics, and Artificial Intelligence foundations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. CONTACT SECTION (05 / CONTACT)
+         Direct plain links for email and social handles. No contact form.
+         ==================================================================== -->
+    <section id="contact" class="portfolio-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">05 / Contact</span>
+          <h2 class="section-title">Get in Touch</h2>
+          <p class="section-intro">Have a question or want to collaborate? The best way to reach me is directly via email.</p>
+        </div>
+
+        <div class="contact-box">
+          <p class="contact-message">
+            I am always open to discussing coursework, interesting engineering problems, student projects, or learning opportunities. Feel free to send an email or connect through the platforms below.
+          </p>
+
+          <div class="contact-links-grid">
+            <!-- Email (Active mailto link) -->
+            <div class="contact-card">
+              <span class="contact-card-label">Direct Email</span>
+              <a href="mailto:lakshay.soni.2007@gmail.com" class="contact-card-value">
+                lakshay.soni.2007@gmail.com
+              </a>
+            </div>
+
+            <!-- GitHub Link -->
+            <div class="contact-card">
+              <span class="contact-card-label">GitHub</span>
+              <a href="https://github.com/dashboard" class="contact-card-value" target="_blank" rel="noopener noreferrer">
+                github.com/dashboard
+              </a>
+            </div>
+
+            <!-- LinkedIn Link -->
+            <div class="contact-card">
+              <span class="contact-card-label">LinkedIn</span>
+              <a href="https://www.linkedin.com/learning/?u=109705204" class="contact-card-value" target="_blank" rel="noopener noreferrer">
+                linkedin.com/learning/?u=109705204
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       7. FOOTER
+       Archival footer with name copyright, last updated timestamp, and scroll to top.
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span>&copy; 2026 Lakshay Soni</span>
+        <span class="footer-dot">&bull;</span>
+        <span class="mono">Last updated: November 2026</span>
+      </div>
+
+      <div class="footer-right">
+        <a href="#about" class="back-to-top" aria-label="Scroll to top of page">
+          &uarr; Back to top
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script for lightweight interactions -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liver Disease Prediction: ML Bake-Off — Lakshay Soni</title>
+  <meta name="description" content="Course CSH217C group project write-up by Lakshay Soni: tuning Logistic Regression with SMOTE and threshold selection on the Indian Liver Patient Records dataset.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+  <!-- Google Fonts: Fraunces (Headings), IBM Plex Sans (Body), IBM Plex Mono (Code & Details) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Shared Portfolio Stylesheet -->
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body id="top">
+
+  <!-- ======================================================================
+       HEADER & NAVIGATION
+       Reuses the home page masthead with relative links back to sections.
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="../index.html#about" class="brand-avatar-link" aria-label="Lakshay Soni">
+          <img src="../assets/profile.jpg" alt="Lakshay Soni" class="brand-avatar" width="40" height="40">
+        </a>
+        <div class="brand-text">
+          <a href="../index.html#about" class="brand-name">Lakshay Soni</a>
+          <span class="brand-status">B.Tech CSE (Gen AI) student at Manav Rachna University</span>
+        </div>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        Menu
+      </button>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#projects" class="nav-link active">Projects</a></li>
+          <li><a href="../index.html#education" class="nav-link">Education</a></li>
+          <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project-page-main">
+    <article class="container project-article">
+
+      <!-- Top Back Link -->
+      <nav class="back-nav" aria-label="Breadcrumb">
+        <a href="../index.html#projects" class="back-link">&larr; Back to portfolio</a>
+      </nav>
+
+      <!-- Project Header -->
+      <header class="project-hero">
+        <p class="project-meta-line">Course CSH217C &middot; Machine Learning &middot; 2025&ndash;26</p>
+        <h1 class="project-page-title">Liver Disease Prediction: ML Bake-Off</h1>
+        <p class="project-page-lead">
+          Five classifiers, five teammates, one dataset of 583 patients. I built and tuned the Logistic Regression model.
+        </p>
+        <ul class="project-tech" aria-label="Technologies and topics">
+          <li>Python</li>
+          <li>scikit-learn</li>
+          <li>Logistic Regression</li>
+          <li>SMOTE</li>
+          <li>Group project</li>
+        </ul>
+      </header>
+
+      <!-- 1. Overview -->
+      <section class="project-section">
+        <h2 class="project-section-heading">Overview</h2>
+        <p>
+          Our team of five tried to predict liver disease from routine blood-test values (bilirubin, liver enzymes, proteins, albumin, age, gender) using the Indian Liver Patient Records dataset from the UCI repository. Each of us owned one algorithm, and we compared them in a joint report. The idea connects to SDG 3 (Good Health and Well-being): cheap lab tests as an early screening signal.
+        </p>
+      </section>
+
+      <!-- 2. Team & Dataset (Two-column on desktop, stacked on mobile) -->
+      <section class="project-section project-split">
+        <div>
+          <h2 class="project-section-heading">Team</h2>
+          <ul class="project-list team-list">
+            <li><strong>Debashish Dey</strong> (team lead) &mdash; Decision Tree</li>
+            <li><strong>Gaurav Bansal</strong> &mdash; K-Nearest Neighbors</li>
+            <li><strong>Hariank Juneja</strong> &mdash; Naive Bayes</li>
+            <li class="team-me"><strong>Lakshay Soni (me)</strong> &mdash; Logistic Regression</li>
+            <li><strong>Arpit Sengar</strong> &mdash; Random Forest</li>
+          </ul>
+        </div>
+
+        <aside class="dataset-note">
+          <h2 class="project-section-heading">The dataset</h2>
+          <p>
+            583 patient records (570 after removing 13 duplicates), 10 features, about 71% disease vs 29% healthy, so the classes are imbalanced. Several lab values (bilirubin, ALP, ALT, AST) are heavily right-skewed.
+          </p>
+        </aside>
+      </section>
+
+      <!-- 3. What I did -->
+      <section class="project-section">
+        <h2 class="project-section-heading">What I did</h2>
+        <ul class="project-list">
+          <li>
+            <strong>Pipeline:</strong> removed duplicates &rarr; median imputation &rarr; <code class="mono">log1p</code> on the skewed lab columns &rarr; <code class="mono">StandardScaler</code> &rarr; SMOTE on the training set only &rarr; 80/20 stratified split (<code class="mono">random_state = 42</code>)
+          </li>
+          <li>
+            Ran 12 tuning trials varying <code class="mono">C</code>, penalty (L1/L2) and solver, and logged every trial in a spreadsheet
+          </li>
+          <li>
+            Used <code class="mono">GridSearchCV</code> with 5-fold stratified cross-validation, optimizing ROC-AUC
+          </li>
+          <li>
+            Tuned the decision threshold using Youden&rsquo;s J instead of just using 0.5
+          </li>
+          <li>
+            Read the model&rsquo;s coefficients as odds ratios to see which lab values push the risk up
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. Results -->
+      <section class="project-section">
+        <h2 class="project-section-heading">Results</h2>
+
+        <!-- Scrollable table wrapper for narrow viewports (e.g. 360px) -->
+        <div class="table-scroll" role="region" aria-label="Logistic Regression tuning results" tabindex="0">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th scope="col">Trial</th>
+                <th scope="col">C</th>
+                <th scope="col">Penalty</th>
+                <th scope="col">Test accuracy</th>
+                <th scope="col">ROC-AUC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">LR_01 (baseline)</td>
+                <td class="mono">1.0</td>
+                <td class="mono">L2</td>
+                <td class="mono">71.93%</td>
+                <td class="mono">0.814</td>
+              </tr>
+              <tr class="row-best">
+                <td class="mono">LR_02 (best)</td>
+                <td class="mono">0.001</td>
+                <td class="mono">L2</td>
+                <td class="mono">73.68%</td>
+                <td class="mono">0.821</td>
+              </tr>
+              <tr>
+                <td class="mono">LR_09</td>
+                <td class="mono">1.0</td>
+                <td class="mono">L1</td>
+                <td class="mono">73.68%</td>
+                <td class="mono">0.816</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="project-list results-notes">
+          <li>Strong regularization (<code class="mono">C = 0.001</code>) generalized best.</li>
+          <li>None of the 12 trials overfit. Test accuracy was often higher than train because training used the SMOTE-balanced 50/50 set while testing used the real 71/29 split.</li>
+          <li>In the team&rsquo;s fairer comparison (same split, threshold picked with cross-validated balanced accuracy), Logistic Regression reached 72.81% accuracy, 0.909 specificity and 0.782 balanced accuracy, basically tied with KNN for first place.</li>
+          <li>The report recommends Logistic Regression for clinical decision support, because a doctor can see which lab values drove a prediction.</li>
+        </ul>
+      </section>
+
+      <!-- 5. What I learned -->
+      <section class="project-section">
+        <h2 class="project-section-heading">What I learned</h2>
+        <ul class="project-list">
+          <li>Accuracy alone is misleading on imbalanced data; recall, specificity and ROC-AUC tell the real story.</li>
+          <li>SMOTE must only touch the training set, or the test scores become fake.</li>
+          <li>Choosing the threshold matters almost as much as choosing the model.</li>
+        </ul>
+      </section>
+
+      <!-- 6. Files -->
+      <section class="project-section project-section--last">
+        <h2 class="project-section-heading">Files</h2>
+        <ul class="files-list">
+          <li class="file-row">
+            <a href="../assets/projects/liver-disease/liver-disease-ml-bakeoff-report.pdf" class="text-link file-link" target="_blank" rel="noopener noreferrer">
+              Report (9-page joint team report)
+            </a>
+            <span class="file-meta mono">PDF &middot; ~741 KB &middot; opens in new tab</span>
+          </li>
+          <li class="file-row">
+            <a href="../assets/projects/liver-disease/lr-hyperparameter-tuning-log.xlsx" class="text-link file-link" download="lr-hyperparameter-tuning-log.xlsx">
+              Tuning log (12 Logistic Regression trials)
+            </a>
+            <span class="file-meta mono">XLSX &middot; ~7 KB &middot; download</span>
+          </li>
+          <li class="file-row">
+            <a href="../assets/projects/liver-disease/liver-disease-logistic-regression.ipynb" class="text-link file-link" download="liver-disease-logistic-regression.ipynb">
+              Notebook (Logistic Regression pipeline &amp; evaluation)
+            </a>
+            <span class="file-meta mono">IPYNB &middot; ~13 KB &middot; download</span>
+          </li>
+        </ul>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       Same archival footer as the home page.
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span>&copy; 2026 Lakshay Soni</span>
+        <span class="footer-dot">&bull;</span>
+        <span class="mono">Last updated: November 2026</span>
+      </div>
+
+      <div class="footer-right">
+        <a href="#top" class="back-to-top" aria-label="Scroll to top of page">
+          &uarr; Back to top
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
