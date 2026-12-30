@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predicting Student Productivity from Daily Habits — Lakshay Soni</title>
+  <meta name="description" content="Advanced Python group project write-up by Lakshay Soni: building and evaluating KNN Regressor and Random Forest Regressor models across 16,000 student records.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+  <!-- Google Fonts: Fraunces (Headings), IBM Plex Sans (Body), IBM Plex Mono (Code & Details) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Shared Portfolio Stylesheet -->
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body id="top">
+
+  <!-- ======================================================================
+       HEADER & NAVIGATION
+       Reuses the home page masthead with relative links back to sections.
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="../index.html#about" class="brand-avatar-link" aria-label="Lakshay Soni">
+          <img src="../assets/profile.jpg" alt="Lakshay Soni" class="brand-avatar" width="40" height="40">
+        </a>
+        <div class="brand-text">
+          <a href="../index.html#about" class="brand-name">Lakshay Soni</a>
+          <span class="brand-status">B.Tech CSE (Gen AI) student at Manav Rachna University</span>
+        </div>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        Menu
+      </button>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#projects" class="nav-link active">Projects</a></li>
+          <li><a href="../index.html#education" class="nav-link">Education</a></li>
+          <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project-page-main">
+    <article class="container project-article">
+
+      <!-- Top Back Link -->
+      <nav class="back-nav" aria-label="Breadcrumb">
+        <a href="../index.html#projects" class="back-link">&larr; Back to portfolio</a>
+      </nav>
+
+      <!-- Project Header -->
+      <header class="project-hero">
+        <p class="project-meta-line">Advanced Python &middot; Regression Study &middot; 2026</p>
+        <h1 class="project-page-title">Predicting Student Productivity from Daily Habits</h1>
+        <p class="project-page-lead">
+          Three teammates, five regression models and one dimensionality-reduction method on 16,000 student records. I built and compared the K-Nearest Neighbors (KNN) and Random Forest regressors.
+        </p>
+        <ul class="project-tech" aria-label="Technologies and topics">
+          <li>Python</li>
+          <li>scikit-learn</li>
+          <li>Random Forest</li>
+          <li>KNN</li>
+          <li>pandas</li>
+          <li>Group project</li>
+        </ul>
+      </header>
+
+      <!-- 1. Overview -->
+      <section class="project-section">
+        <h2 class="project-section-heading">Overview</h2>
+        <p>
+          For our Advanced Python group project, we wanted to see how accurately daily habits—like study hours, sleep, phone and social media time, exercise, stress, and focus—can predict a student&rsquo;s <code class="mono">productivity_score</code> (on a 0–100 scale). Using one shared train/test split, our team tested five regression models (Linear Regression, Gradient Boosting, Decision Tree, KNN, and Random Forest) plus SVD for feature compression, and walked through the full comparison in our <a href="https://youtu.be/G4PZn3pyyvY?si=GzomYSc-FRv5ssVl" class="text-link" target="_blank" rel="noopener noreferrer">YouTube video explanation</a>.
+        </p>
+      </section>
+
+      <!-- 2. Team & Dataset -->
+      <section class="project-section project-split">
+        <div>
+          <h2 class="project-section-heading">Team</h2>
+          <ul class="project-list team-list">
+            <li><strong>Debashish</strong> &mdash; EDA &amp; data preparation, Linear Regression, Gradient Boosting</li>
+            <li><strong>Arpit</strong> &mdash; Decision Tree, SVD (dimensionality reduction)</li>
+            <li class="team-me"><strong>Lakshay Soni (me)</strong> &mdash; K-Nearest Neighbors (KNN) Regressor, Random Forest Regressor, model comparison</li>
+          </ul>
+        </div>
+
+        <aside class="dataset-note">
+          <h2 class="project-section-heading">The dataset</h2>
+          <p>
+            16,000 student records (<code class="mono">train.csv</code>) across 19 columns with 0 missing values and 0 duplicate rows. After dropping <code class="mono">id</code> and <code class="mono">student_id</code>, 16 features predict <code class="mono">productivity_score</code>, which follows a bell-shaped distribution centered near 50.
+          </p>
+        </aside>
+      </section>
+
+      <!-- 3. What I did -->
+      <section class="project-section">
+        <h2 class="project-section-heading">What I did</h2>
+        <ul class="project-list">
+          <li>
+            Used the shared 80/20 split (<code class="mono">12,800</code> training records, <code class="mono">3,200</code> test records, <code class="mono">random_state = 42</code>) and one-hot encoded <code class="mono">gender</code> with <code class="mono">OneHotEncoder(handle_unknown="ignore")</code> inside a <code class="mono">ColumnTransformer</code>
+          </li>
+          <li>
+            <strong>KNN Regressor (<code class="mono">n_neighbors = 5</code>):</strong> paired <code class="mono">StandardScaler</code> on numeric columns with <code class="mono">KNeighborsRegressor</code> in a scikit-learn <code class="mono">Pipeline</code> so large-range features (like coffee intake in mg) would not dominate distance calculations
+          </li>
+          <li>
+            <strong>Random Forest Regressor (<code class="mono">n_estimators = 200</code>, <code class="mono">random_state = 42</code>):</strong> passed numeric columns straight through without scaling (<code class="mono">passthrough</code>), averaging 200 trees trained on random samples
+          </li>
+          <li>
+            Evaluated both models on MAE, MSE, RMSE, and R&sup2; score on the exact same 3,200 test students, and plotted a side-by-side MAE/RMSE bar chart
+          </li>
+          <li>
+            Extracted <code class="mono">feature_importances_</code> from the trained Random Forest to see which habits mattered most: <code class="mono">study_hours_per_day</code> (<code class="mono">0.5398</code>, ~54%) and <code class="mono">focus_score</code> (<code class="mono">0.1631</code>, ~16%) topped the list
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. Results -->
+      <section class="project-section">
+        <h2 class="project-section-heading">Results</h2>
+
+        <div class="table-scroll" role="region" aria-label="KNN vs Random Forest evaluation metrics" tabindex="0">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th scope="col">Model (My Part)</th>
+                <th scope="col">MAE</th>
+                <th scope="col">MSE</th>
+                <th scope="col">RMSE</th>
+                <th scope="col">R&sup2; Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">KNN Regressor (k=5)</td>
+                <td class="mono">4.9485</td>
+                <td class="mono">38.5655</td>
+                <td class="mono">6.2101</td>
+                <td class="mono">0.8533</td>
+              </tr>
+              <tr class="row-best">
+                <td class="mono">Random Forest Regressor (200 trees)</td>
+                <td class="mono">2.1364</td>
+                <td class="mono">7.2571</td>
+                <td class="mono">2.6939</td>
+                <td class="mono">0.9724</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="project-list results-notes">
+          <li><strong>Random Forest halved the KNN error:</strong> averaging 200 trees dropped RMSE from <code class="mono">6.2101</code> to <code class="mono">2.6939</code> and raised R&sup2; from <code class="mono">0.8533</code> to <code class="mono">0.9724</code>.</li>
+          <li><strong>Why KNN trailed:</strong> KNN was the weakest of the five team models, likely because Euclidean distance treats all 16 features equally even when several columns have little impact on productivity.</li>
+          <li><strong>Full 5-model ranking (same 3,200 test students):</strong> Linear Regression (<code class="mono">RMSE 0.0029, R&sup2; 1.000</code>) ranked 1st, Gradient Boosting (<code class="mono">RMSE 1.01, R&sup2; 0.996</code>) 2nd, my Random Forest (<code class="mono">RMSE 2.69, R&sup2; 0.972</code>) 3rd, Decision Tree (<code class="mono">RMSE 5.24, R&sup2; 0.896</code>) 4th, and my KNN (<code class="mono">RMSE 6.21, R&sup2; 0.853</code>) 5th.</li>
+        </ul>
+      </section>
+
+      <!-- 5. What I learned -->
+      <section class="project-section">
+        <h2 class="project-section-heading">What I learned</h2>
+        <ul class="project-list">
+          <li>More complex models do not automatically win—Linear Regression got an R&sup2; of <code class="mono">1.000</code>, which showed the synthetic dataset&rsquo;s scores were almost certainly generated from an underlying linear formula.</li>
+          <li>Scaling is critical for distance-based models like KNN, whereas tree ensembles like Random Forest work cleanly on raw numeric scales.</li>
+          <li>Feature importance plots make model behavior much easier to explain: <code class="mono">study_hours_per_day</code> (~54%) and <code class="mono">focus_score</code> (~16%) accounted for roughly 70% of Random Forest&rsquo;s signal.</li>
+        </ul>
+      </section>
+
+      <!-- 6. Files & Video -->
+      <section class="project-section project-section--last">
+        <h2 class="project-section-heading">Files &amp; Video</h2>
+        <ul class="files-list">
+          <li class="file-row">
+            <a href="https://youtu.be/G4PZn3pyyvY?si=GzomYSc-FRv5ssVl" class="text-link file-link" target="_blank" rel="noopener noreferrer">
+              Video walkthrough (team model explanation)
+            </a>
+            <span class="file-meta mono">YouTube &middot; opens in new tab</span>
+          </li>
+          <li class="file-row">
+            <a href="../assets/projects/student-productivity/adv-python-colab-notebook.pdf" class="text-link file-link" target="_blank" rel="noopener noreferrer">
+              Colab notebook printout (KNN &amp; Random Forest code + outputs)
+            </a>
+            <span class="file-meta mono">PDF &middot; ~1.1 MB &middot; opens in new tab</span>
+          </li>
+          <li class="file-row">
+            <a href="../assets/projects/student-productivity/student-productivity-presentation.pptx" class="text-link file-link" download="student-productivity-presentation.pptx">
+              Project presentation slides (16 slides)
+            </a>
+            <span class="file-meta mono">PPTX &middot; ~360 KB &middot; download</span>
+          </li>
+        </ul>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       Same archival footer as the home page.
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span>&copy; 2026 Lakshay Soni</span>
+        <span class="footer-dot">&bull;</span>
+        <span class="mono">Last updated: November 2026</span>
+      </div>
+
+      <div class="footer-right">
+        <a href="#top" class="back-to-top" aria-label="Scroll to top of page">
+          &uarr; Back to top
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
